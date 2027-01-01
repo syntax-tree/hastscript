@@ -377,7 +377,7 @@ Either do not use user-provided input in `hastscript` or use
   — create unist trees
 * [`xastscript`][github-xastscript]
   — create xast trees
-* [`hast-to-hyperscript`](https://github.com/syntax-tree/hast-to-hyperscript)
+* [`hast-util-to-jsx-runtime`](https://github.com/syntax-tree/hast-util-to-jsx-runtime)
   — turn hast into React, Preact, Vue, etc
 * [`hast-util-to-html`](https://github.com/syntax-tree/hast-util-to-html)
   — turn hast into HTML
