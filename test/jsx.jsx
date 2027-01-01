@@ -21,6 +21,18 @@ test('name', async function (t) {
     assert.deepEqual(<A />, h(A))
   })
 
+  await t.test(
+    'should support `style` as an object w/ `type`',
+    async function () {
+      assert.deepEqual(<a type="b" style={{color: 'red'}} />, {
+        type: 'element',
+        tagName: 'a',
+        properties: {type: 'b', style: 'color: red'},
+        children: []
+      })
+    }
+  )
+
   await t.test('should support expressions as children', async function () {
     assert.deepEqual(<a>{1 + 1}</a>, h('a', '2'))
   })

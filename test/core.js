@@ -664,6 +664,18 @@ test('style property', async function (t) {
     )
   })
 
+  await t.test(
+    'should support `style` as an object w/ `type`',
+    async function () {
+      assert.deepEqual(h('input', {type: 'text', style: {color: 'red'}}), {
+        type: 'element',
+        tagName: 'input',
+        properties: {type: 'text', style: 'color: red'},
+        children: []
+      })
+    }
+  )
+
   await t.test('should support `style` as a string', async function () {
     assert.deepEqual(
       h('', {style: 'color:/*red*/purple; -webkit-border-radius: 3px'}),
