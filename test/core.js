@@ -485,6 +485,15 @@ test('property values (unknown)', async function (t) {
       })
     }
   )
+
+  await t.test('should ignore `__proto__`', async function () {
+    assert.deepEqual(h('', {['__proto__']: 'x'}), {
+      type: 'element',
+      tagName: 'div',
+      properties: {},
+      children: []
+    })
+  })
 })
 
 test('boolean properties', async function (t) {
