@@ -40,7 +40,7 @@ expectType<Result>(<a>{[]}</a>)
 const a = <a invalid={[true]} />
 
 // This is where the automatic runtime differs from the classic runtime.
-// The automatic runtime the children prop to define JSX children, whereas it’s used as an attribute in the classic runtime.
+// The automatic runtime uses the children prop to define JSX children, whereas it’s used as an attribute in the classic runtime.
 
 expectType<Result>(<a children={<b />} />)
 

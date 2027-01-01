@@ -1,10 +1,14 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import {h, s} from 'hastscript'
+import {h, m, s} from 'hastscript'
 
 test('core', async function (t) {
   await t.test('should expose the public api (`/`)', async function () {
-    assert.deepEqual(Object.keys(await import('hastscript')).sort(), ['h', 's'])
+    assert.deepEqual(Object.keys(await import('hastscript')).sort(), [
+      'h',
+      'm',
+      's'
+    ])
   })
 
   await t.test(
@@ -22,6 +26,26 @@ test('core', async function (t) {
     async function () {
       assert.deepEqual(
         Object.keys(await import('hastscript/jsx-dev-runtime')).sort(),
+        ['Fragment', 'jsx', 'jsxDEV', 'jsxs']
+      )
+    }
+  )
+
+  await t.test(
+    'should expose the public api (`/mathml/jsx-runtime`)',
+    async function () {
+      assert.deepEqual(
+        Object.keys(await import('hastscript/mathml/jsx-runtime')).sort(),
+        ['Fragment', 'jsx', 'jsxDEV', 'jsxs']
+      )
+    }
+  )
+
+  await t.test(
+    'should expose the public api (`/mathml/jsx-dev-runtime`)',
+    async function () {
+      assert.deepEqual(
+        Object.keys(await import('hastscript/mathml/jsx-dev-runtime')).sort(),
         ['Fragment', 'jsx', 'jsxDEV', 'jsxs']
       )
     }
@@ -1015,6 +1039,88 @@ test('<template>', async function (t) {
       })
     }
   )
+})
+
+test('mathml', async function (t) {
+  await t.test(
+    'should create a `root` node without arguments',
+    async function () {
+      assert.deepEqual(m(), {type: 'root', children: []})
+    }
+  )
+
+  await t.test(
+    'should create an `mrow` element w/ an empty string name',
+    async function () {
+      assert.deepEqual(m(''), {
+        type: 'element',
+        tagName: 'mrow',
+        properties: {},
+        children: []
+      })
+    }
+  )
+
+  await t.test(
+    'should support attribute and property names',
+    async function () {
+      const expected = {
+        type: 'element',
+        tagName: 'csymbol',
+        properties: {definitionUrl: 'a', mathVariant: 'normal'},
+        children: []
+      }
+
+      assert.deepEqual(
+        m('csymbol', {definitionURL: 'a', mathvariant: 'normal'}),
+        expected
+      )
+      assert.deepEqual(
+        m('csymbol', {definitionUrl: 'a', mathVariant: 'normal'}),
+        expected
+      )
+    }
+  )
+
+  await t.test('should parse values as MathML', async function () {
+    assert.deepEqual(
+      m('mtable', {columnalign: 'left right', rowspan: '2', width: '1'}),
+      {
+        type: 'element',
+        tagName: 'mtable',
+        properties: {columnAlign: ['left', 'right'], rowSpan: 2, width: '1'},
+        children: []
+      }
+    )
+  })
+
+  await t.test('should create a tree', async function () {
+    assert.deepEqual(m('math', [m('mi', 'x'), m('mo', '='), m('mn', 1)]), {
+      type: 'element',
+      tagName: 'math',
+      properties: {},
+      children: [
+        {
+          type: 'element',
+          tagName: 'mi',
+          properties: {},
+          children: [{type: 'text', value: 'x'}]
+        },
+        {
+          type: 'element',
+          tagName: 'mo',
+          properties: {},
+          children: [{type: 'text', value: '='}]
+        },
+        {
+          type: 'element',
+          tagName: 'mn',
+          properties: {},
+          children: [{type: 'text', value: '1'}]
+        }
+      ]
+    })
+  })
 })
 
 test('svg', async function (t) {

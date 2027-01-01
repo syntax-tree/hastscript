@@ -15,6 +15,7 @@
 * [Use](#use)
 * [API](#api)
   * [`h(selector?[, properties][, …children])`](#hselector-properties-children)
+  * [`m(selector?[, properties][, …children])`](#mselector-properties-children)
   * [`s(selector?[, properties][, …children])`](#sselector-properties-children)
   * [`Child`](#child)
   * [`Properties`](#properties-1)
@@ -138,7 +139,8 @@ Yields:
 
 ## API
 
-This package exports the identifiers [`h`][api-h] and [`s`][api-s].
+This package exports the identifiers [`h`][api-h], [`m`][api-m], and
+[`s`][api-s].
 There is no default export.
 It exports the additional [TypeScript][] types
 [`Child`][api-child],
@@ -147,7 +149,8 @@ and
 [`Result`][api-result].
 
 The export map supports the automatic JSX runtime.
-You can pass `hastscript` or `hastscript/svg` to your build tool
+You can pass `hastscript`, `hastscript/mathml`, or `hastscript/svg` to your
+build tool
 (TypeScript, Babel, SWC)
 with an `importSource` option or similar.
 
@@ -173,7 +176,7 @@ The selector can contain a tag name (`foo`),
 IDs (`#bar`),
 and classes (`.baz`).
 If the selector is a string but there is no tag name in it then `h` defaults to
-build a `div` element and `s` to a `g` element.
+build a `div` element, `m` to an `mrow` element, and `s` to a `g` element.
 `selector` is parsed by
 [`hast-util-parse-selector`][github-hast-util-parse-selector].
 
@@ -192,6 +195,14 @@ Created tree ([`Result`][api-result]).
 
 [`Element`][github-hast-element] when a `selector` is passed,
 otherwise [`Root`][github-hast-root].
+
+### `m(selector?[, properties][, …children])`
+
+Create virtual **[hast][github-hast]** trees for MathML.
+
+Signatures, parameters, and return value are the same as `h` above.
+Importantly,
+the `selector` and `properties` parameters are interpreted as MathML.
 
 ### `s(selector?[, properties][, …children])`
 
@@ -248,7 +259,7 @@ type Properties = Record<
 
 ### `Result`
 
-Result from a `h` (or `s`) call (TypeScript type).
+Result from a `h` (or `m`, `s`) call (TypeScript type).
 
 ###### Type
 
@@ -263,8 +274,8 @@ The syntax tree is [hast][github-hast].
 ## JSX
 
 This package can be used with JSX.
-You should use the automatic JSX runtime set to `hastscript` or
-`hastscript/svg`.
+You should use the automatic JSX runtime set to `hastscript`,
+`hastscript/mathml`, or `hastscript/svg`.
 
 > 👉 **Note**
 > while `h` supports dots (`.`) for classes or number signs (`#`)
@@ -275,7 +286,7 @@ You should use the automatic JSX runtime set to `hastscript` or
 > you can also use the classic JSX runtime,
 > but this is not recommended.
 > To do so,
-> import `h` (or `s`) yourself and define it as the pragma
+> import `h` (or `m`, `s`) yourself and define it as the pragma
 > (plus set the fragment to `null`).
 
 The Use example above can then be written like so,
@@ -409,6 +420,8 @@ or community you agree to abide by its terms.
 [api-child]: #child
 
 [api-h]: #hselector-properties-children
+
+[api-m]: #mselector-properties-children
 
 [api-properties]: #properties-1
 

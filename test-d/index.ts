@@ -1,6 +1,7 @@
+import {jsxDEV as mathmlJsxDEV} from 'hastscript/mathml/jsx-dev-runtime'
 import {jsxDEV as svgJsxDEV} from 'hastscript/svg/jsx-dev-runtime'
 import {jsxDEV, Fragment, jsxs, jsx} from 'hastscript/jsx-dev-runtime'
-import {h, s} from 'hastscript'
+import {h, m, s} from 'hastscript'
 import type {Element, Root} from 'hast'
 import {expectType} from 'tsd'
 
@@ -20,16 +21,21 @@ expectType<Root>(
   jsxDEV(Fragment, {}, undefined, false, {fileName: 'a.js'}, undefined)
 )
 expectType<Element>(
+  mathmlJsxDEV('a', {}, undefined, false, {fileName: 'a.js'}, undefined)
+)
+expectType<Element>(
   svgJsxDEV('a', {}, undefined, false, {fileName: 'a.js'}, undefined)
 )
 
 expectType<Root>(h())
+expectType<Root>(m())
 expectType<Root>(s())
 // @ts-expect-error: not a tag name.
 h(true)
 expectType<Root>(h(null))
 expectType<Root>(h(undefined))
 expectType<Element>(h(''))
+expectType<Element>(m(''))
 expectType<Element>(s(''))
 expectType<Element>(h('', null))
 expectType<Element>(h('', undefined))

@@ -40,7 +40,7 @@ const a = <a invalid={[true]} />
 
 // @ts-expect-error: This is where the classic runtime differs from the
 // automatic runtime.
-// The automatic runtime the children prop to define JSX children, whereas
+// The automatic runtime uses the children prop to define JSX children, whereas
 // it’s used as an attribute in the classic runtime.
 const b = <a children={<b />} />
 
